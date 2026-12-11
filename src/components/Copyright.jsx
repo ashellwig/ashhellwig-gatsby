@@ -22,7 +22,7 @@ export default class Copyright extends React.Component {
     return (
       <div className="copyright">
         <span className="copyrightCopyright">
-          Copyright &copy; 2021-2024 Ash Hellwig. All rights reserved.
+          Copyright &copy; 2021-2026 Ash Hellwig. All rights reserved.
         </span>
         <span className="copyrightAttribution">
           Made with&nbsp;
