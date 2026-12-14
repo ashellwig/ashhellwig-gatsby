@@ -1,0 +1,94 @@
+/* Frame Purrfect page.
+   The panel mirrors `#main article` from src/assets/scss/layout/_main.scss --
+   same translucent background, radius and padding -- but runs wider, because a
+   screenshot of a 384x216 viewport needs more room than the 40rem the article
+   overlays use. Colours are repeated from libs/_vars.scss because this file is
+   plain CSS and cannot reach the SCSS palette functions. */
+
+.gamePage {
+  position: relative;
+  z-index: 3;
+  width: 52rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 1rem 2.5rem;
+  background-color: rgba(27, 31, 34, 0.85);
+  border-radius: 4px;
+}
+
+/* .major sets `width: max-content`, and an h1's size and letter-spacing make
+   "Frame Purrfect" wider than the panel on a phone. Let it wrap instead. */
+.gamePage h1.major {
+  max-width: 100%;
+}
+
+.gamePageTagline {
+  /* The game's gold accent, Color(1, 0.82, 0.4). */
+  color: #ffd166;
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.gameShots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.gameShot {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.gameShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The shots are pixel art. Whatever width the layout settles on, the browser
+     must resample them by point sampling, or the 16 px tiles and the one-pixel
+     font strokes smear. */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.gameShot .caption {
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gameDownloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* The theme dims a disabled button to 0.25 opacity, which is right for a form
+   control the visitor has to notice is off but wrong for the only button on
+   this page -- "Coming soon" has to stay readable while still reading as
+   disabled. */
+.gameDownloads button:disabled {
+  opacity: 0.5;
+}
+
+.gameDownloadsNote {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media screen and (max-width: 736px) {
+  .gamePage {
+    padding: 2rem 2rem 0.5rem 2rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .gamePage {
+    padding: 2rem 1.5rem 0.5rem 1.5rem;
+  }
+}

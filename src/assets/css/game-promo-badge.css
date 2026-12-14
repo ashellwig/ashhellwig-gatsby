@@ -1,0 +1,61 @@
+/* Corner call-to-action for Frame Purrfect.
+   The box-shadow border, radius, letter-spacing and hover tint are the
+   theme's own .button values (src/assets/scss/components/_button.scss and
+   libs/_vars.scss), repeated here because this file is plain CSS and cannot
+   reach the SCSS palette functions. */
+
+.gamePromoBadge {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  /* #wrapper is z-index 3; this rides just above it so the badge stays
+     reachable while an article overlay is open on the home page. */
+  z-index: 4;
+  background-color: rgba(27, 31, 34, 0.9);
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+}
+
+.gamePromoBadgeDot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  /* The game's gold accent, Color(1, 0.82, 0.4). */
+  background-color: #ffd166;
+}
+
+.gamePromoBadgeShort {
+  display: none;
+}
+
+/* The theme's 'small' breakpoint. Below it the footer stacks and reaches the
+   bottom of the screen, so a badge pinned down there sits on top of the
+   copyright line; it moves to the top corner instead, where every page in the
+   site leaves space. */
+@media screen and (max-width: 736px) {
+  .gamePromoBadge {
+    top: 1rem;
+    right: 1rem;
+    bottom: auto;
+    font-size: 0.7rem;
+    height: 2.25rem;
+    line-height: 2.25rem;
+  }
+
+  .gamePromoBadgeLong {
+    display: none;
+  }
+
+  .gamePromoBadgeShort {
+    display: inline;
+  }
+
+  /* #wrapper.page starts its content at the top of the screen, so on a phone
+     the badge would land on the first heading. Set by layout.jsx only on the
+     pages that actually show the badge. */
+  #wrapper.page.hasGameBadge {
+    padding-top: 4.25rem;
+  }
+}

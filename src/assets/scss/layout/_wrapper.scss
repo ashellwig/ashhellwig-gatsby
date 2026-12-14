@@ -36,5 +36,16 @@
 
 		&.page {
 			@include vendor('justify-content', 'flex-start');
+
+			// #wrapper centres its children with align-items, which makes them
+			// shrink-to-fit. A page whose content has a width of its own then
+			// stretches the whole column past the screen -- `max-width: 100%`
+			// inside it cannot help, because the parent it resolves against is
+			// sized by that same content. Stretching the child to the column
+			// gives those percentages the screen to measure from.
+			> * {
+				@include vendor('align-self', 'stretch');
+				min-width: 0;
+			}
 		}
 	}

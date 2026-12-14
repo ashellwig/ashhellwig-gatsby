@@ -18,16 +18,30 @@ import PropTypes from 'prop-types'
 import Helmet from 'react-helmet'
 import { StaticQuery, graphql } from 'gatsby'
 
+import GamePromoBadge from './GamePromoBadge.jsx'
+
 import '../assets/scss/main.scss'
 
+const GAME_PATH = '/frame-purrfect'
+
 const Layout = ({ children, location }) => {
+  // The badge is a link to the game page, so it is pointless once you are on
+  // it. Pages that do not pass `location` (404) still get it.
+  const pathname = location ? location.pathname : ''
+  const showGameBadge = !pathname.startsWith(GAME_PATH)
+
   let content
 
-  if (location && location.pathname === '/') {
+  if (pathname === '/') {
     content = <div>{children}</div>
   } else {
     content = (
-      <div id="wrapper" className="page">
+      // hasGameBadge keeps a phone's top corner clear for the badge, which
+      // moves up there when the viewport is too narrow for the footer.
+      <div
+        id="wrapper"
+        className={showGameBadge ? 'page hasGameBadge' : 'page'}
+      >
         <div>{children}</div>
       </div>
     )
@@ -64,6 +78,7 @@ const Layout = ({ children, location }) => {
             <html lang="en" />
           </Helmet>
           {content}
+          {showGameBadge && <GamePromoBadge />}
         </>
       )}
     />
