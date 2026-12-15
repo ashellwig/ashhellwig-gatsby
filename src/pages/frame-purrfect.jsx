@@ -22,39 +22,43 @@ import { Link } from 'gatsby'
 import Layout from '../components/layout.jsx'
 import ArticleFooter from '../components/ArticleFooter.jsx'
 
-// Screenshots. Captured straight from the engine at 1536x864 -- four times the
-// game's 384x216 viewport -- so every source pixel is an exact 4x4 block. The
-// thumbnails are those images halved twice with nearest-neighbour, which is
-// still exact. Any other scaling turns the 16 px tiles to mush.
-import shotTitleThumb from '../images/framepurrfect/title-thumb.png'
-import shotGameplayThumb from '../images/framepurrfect/gameplay-thumb.png'
-import shotLeaderboardThumb from '../images/framepurrfect/leaderboard-thumb.png'
+// Screenshots. Captured straight from the engine at 1920x1080 -- twice the
+// game's 960x540 viewport -- so every source pixel is an exact 2x2 block. They
+// are shown and linked at that size: no resized copy, because any scaling but
+// an integer one turns the 32 px tiles to mush. Keep new shots above 10 kB;
+// webpack inlines anything smaller as a data URI, and browsers refuse to
+// navigate the top frame to a data URI, which would make the links dead.
+import shotTitle from '../images/framepurrfect/title.png'
+import shotGameplay from '../images/framepurrfect/gameplay.png'
+import shotGameplayJump from '../images/framepurrfect/gameplay-jump.png'
+import shotLeaderboard from '../images/framepurrfect/leaderboard.png'
 
 import '../assets/css/frame-purrfect.css'
 
-// The 1536x864 originals live in static/ rather than being imported: webpack
-// inlines anything under 10 kB as a data URI, and browsers refuse to navigate
-// the top frame to a data URI, so an imported original would be a dead link.
 const SHOTS = [
   {
-    full: '/framepurrfect/title.png',
-    thumb: shotTitleThumb,
+    src: shotTitle,
     alt: 'The Frame Purrfect title screen',
     caption: 'Title screen'
   },
   {
-    full: '/framepurrfect/gameplay.png',
-    thumb: shotGameplayThumb,
+    src: shotGameplay,
     alt:
-      'The cat part-way up level four, a spike one tile to the right and a' +
-      ' heart one tile to the left',
+      'The cat, an orange tabby, standing on a mossy stone ledge part-way up' +
+      ' level four, with spikes to its right and a heart to its left',
     caption: 'Level four: the staircase climb'
   },
   {
-    full: '/framepurrfect/leaderboard.png',
-    thumb: shotLeaderboardThumb,
-    alt: 'The leaderboard screen listing the fastest full runs by total time',
-    caption: 'Leaderboard, local and global'
+    src: shotGameplayJump,
+    alt: 'The cat mid-leap between two ledges in level four',
+    caption: 'Every gap is tuned to the edge of what the cat can clear'
+  },
+  {
+    src: shotLeaderboard,
+    alt:
+      'The leaderboard screen listing the fastest full runs by total time,' +
+      ' with a toggle between the global and local boards',
+    caption: 'Leaderboard, with the local and global boards side by side'
   }
 ]
 
@@ -118,11 +122,21 @@ const FramePurrfectPage = props => (
           ranked by total time.
         </li>
         <li>
-          <b>Two leaderboards</b> &mdash; a local one that needs no account, and
-          a global one for anyone who signs up.
+          <b>Accounts are optional.</b> The game is fully playable signed out
+          and always keeps your times on your own machine; an account only adds
+          the global board.
         </li>
         <li>
-          <b>Hand-drawn pixel art</b> at a 384&times;216 native resolution, with
+          <b>Two leaderboards</b> &mdash; your machine and the world, with a
+          toggle between them. Sign up by email with a six-digit code, or sign
+          in with Google.
+        </li>
+        <li>
+          <b>A profile</b> &mdash; a short bio, and your pick of an orange tabby
+          or a tortoiseshell.
+        </li>
+        <li>
+          <b>Hand-drawn pixel art</b> at a 960&times;540 native resolution, with
           no anti-aliasing anywhere.
         </li>
       </ul>
@@ -132,12 +146,12 @@ const FramePurrfectPage = props => (
         {SHOTS.map(shot => (
           <a
             key={shot.caption}
-            href={shot.full}
+            href={shot.src}
             className="image gameShot"
             target="_blank"
             rel="noreferrer"
           >
-            <img src={shot.thumb} alt={shot.alt} />
+            <img src={shot.src} alt={shot.alt} />
             <div className="caption">{shot.caption}</div>
           </a>
         ))}
@@ -159,8 +173,9 @@ const FramePurrfectPage = props => (
       </div>
       <p className="gameDownloadsNote">
         There is nothing to hand out yet &mdash; it is still being built, and
-        the levels are still being made worse. Builds for macOS, Windows and
-        Linux will land here when there is something worth playing.
+        the levels are still being made worse. Windows, macOS and Linux builds
+        go through CI on every change; once there is something worth playing,
+        the links will land here.
       </p>
 
       <p>

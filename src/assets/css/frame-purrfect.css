@@ -1,19 +1,30 @@
 /* Frame Purrfect page.
    The panel mirrors `#main article` from src/assets/scss/layout/_main.scss --
-   same translucent background, radius and padding -- but runs wider, because a
-   screenshot of a 384x216 viewport needs more room than the 40rem the article
-   overlays use. Colours are repeated from libs/_vars.scss because this file is
-   plain CSS and cannot reach the SCSS palette functions. */
+   same translucent background, radius and padding -- but it is sized around
+   the screenshots rather than the text. 65rem less 2.5rem of padding each side
+   leaves a 960 px content box, which is exactly the game's native viewport, so
+   a shot lands at 1:1 on an ordinary display and at a clean 2:1 on a retina
+   one. Anything narrower shows the pixel art below its own resolution. The
+   prose is capped separately, since 960 px is far too wide to read.
+   Colours are repeated from libs/_vars.scss because this file is plain CSS and
+   cannot reach the SCSS palette functions. */
 
 .gamePage {
   position: relative;
   z-index: 3;
-  width: 52rem;
+  width: 65rem;
   max-width: 100%;
   margin: 0 auto;
   padding: 2.5rem 2.5rem 1rem 2.5rem;
   background-color: rgba(27, 31, 34, 0.85);
   border-radius: 4px;
+}
+
+.gamePage > h1,
+.gamePage > h3,
+.gamePage > p,
+.gamePage > ul {
+  max-width: 44rem;
 }
 
 /* .major sets `width: max-content`, and an h1's size and letter-spacing make
@@ -48,7 +59,7 @@
   width: 100%;
   height: auto;
   /* The shots are pixel art. Whatever width the layout settles on, the browser
-     must resample them by point sampling, or the 16 px tiles and the one-pixel
+     must resample them by point sampling, or the 32 px tiles and the one-pixel
      font strokes smear. */
   image-rendering: pixelated;
   image-rendering: crisp-edges;
