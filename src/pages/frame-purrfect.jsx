@@ -63,16 +63,20 @@ const SHOTS = [
 ]
 
 // --- DOWNLOADS ------------------------------------------------------------
-// Nothing is built yet, so the page shows a disabled "Coming soon" button.
-// This is the seam: add one entry per platform here and the real buttons
-// replace the placeholder with no other change to this file.
-//
-//   { label: 'macOS (Apple silicon)', href: '/downloads/frame-purrfect-mac.zip' }
-//
-const DOWNLOADS = []
+// One button per entry, each opening in a new tab; an empty list falls back to a
+// disabled "Coming soon" button. Downloads are served by itch.io, which hosts
+// the Windows, macOS and Linux builds on a single page and picks the right one
+// for the visitor -- so a single entry covers every platform. The GitHub
+// releases are not linked: that repository is private.
+const DOWNLOADS = [
+  {
+    label: 'Get it on itch.io',
+    href: 'https://ashhellwig.itch.io/frame-purrfect'
+  }
+]
 // --------------------------------------------------------------------------
 
-const FramePurrfectPage = props => (
+const FramePurrfectPage = (props) => (
   <Layout location={props.location}>
     <Helmet
       title="Frame Purrfect — Ash Hellwig"
@@ -143,7 +147,7 @@ const FramePurrfectPage = props => (
 
       <h3>Screenshots</h3>
       <div className="gameShots">
-        {SHOTS.map(shot => (
+        {SHOTS.map((shot) => (
           <a
             key={shot.caption}
             href={shot.src}
@@ -160,8 +164,14 @@ const FramePurrfectPage = props => (
       <h3>Download</h3>
       <div className="gameDownloads">
         {DOWNLOADS.length > 0 ? (
-          DOWNLOADS.map(build => (
-            <a key={build.href} className="button" href={build.href} download>
+          DOWNLOADS.map((build) => (
+            <a
+              key={build.href}
+              className="button"
+              href={build.href}
+              target="_blank"
+              rel="noreferrer"
+            >
               {build.label}
             </a>
           ))
@@ -172,10 +182,16 @@ const FramePurrfectPage = props => (
         )}
       </div>
       <p className="gameDownloadsNote">
-        There is nothing to hand out yet &mdash; it is still being built, and
-        the levels are still being made worse. Windows, macOS and Linux builds
-        go through CI on every change; once there is something worth playing,
-        the links will land here.
+        Builds for Windows, macOS and Linux. They are not code-signed yet, so
+        your computer may warn you the first time: on Windows choose{' '}
+        <i>More info</i>, then <i>Run anyway</i>; on macOS right-click the app
+        and choose <i>Open</i>.
+      </p>
+
+      <p>
+        <Link to="/frame-purrfect/privacy">Privacy policy</Link> &mdash; what
+        the game does with your information, which is nothing at all unless you
+        choose to sign in.
       </p>
 
       <p>

@@ -1,0 +1,100 @@
+/* Legal pages (privacy policy, and anything like it later).
+
+   The panel is the same translucent card as `.gamePage` in frame-purrfect.css,
+   but narrower. That one is 65rem because it is sized around 960 px
+   screenshots at 1:1; a page that is nothing but prose and two tables has no
+   such constraint, and 52rem keeps the line length readable without the text
+   stranded in the middle of a very wide card.
+
+   Colours are repeated from libs/_vars.scss because this file is plain CSS and
+   cannot reach the SCSS palette functions -- same reason, same values as
+   frame-purrfect.css. */
+
+.legalPage {
+  position: relative;
+  z-index: 3;
+  width: 52rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 1rem 2.5rem;
+  background-color: rgba(27, 31, 34, 0.85);
+  border-radius: 4px;
+}
+
+/* `.major` sets `width: max-content`, which pushes a long heading past the
+   panel on a phone. Let it wrap, as the game page does. */
+.legalPage h1.major {
+  max-width: 100%;
+}
+
+.legalPageUpdated {
+  /* The game's gold accent, Color(1, 0.82, 0.4). */
+  color: #ffd166;
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  font-size: 0.8rem;
+}
+
+/* The short version, which is the part most people need: set apart so it is
+   not skipped along with the rest. */
+.legalPageSummary {
+  border-left: 2px solid #ffd166;
+  padding-left: 1.25rem;
+}
+
+/* Tables are styled site-wide by scss/components/_table.scss; this only stops
+   the two here from being wider than the words in them on a desktop, while
+   `.table-wrapper` keeps them scrollable on a phone. */
+.legalPage table {
+  font-size: 0.9rem;
+}
+
+.legalPage table td,
+.legalPage table th {
+  vertical-align: top;
+}
+
+/* On a phone a three-column table degenerates into three columns of one word
+   each, which is technically readable and actually horrible. Below this width
+   each row becomes its own block and every cell carries its column name from
+   the `data-label` attribute, so the header row can be dropped entirely. This
+   is a legal page people are meant to be able to read on the device they just
+   installed the game on.
+
+   736px is the breakpoint the rest of the site uses most (three rules in
+   scss/ and css/ switch there), so the tables reflow at the same width as
+   everything around them rather than at a width of their own. */
+@media screen and (max-width: 736px) {
+  .legalPage table thead {
+    /* The column names move into the cells below, so this would be a repeat. */
+    display: none;
+  }
+
+  .legalPage table,
+  .legalPage table tbody,
+  .legalPage table tr,
+  .legalPage table td {
+    display: block;
+    width: 100%;
+  }
+
+  .legalPage table tr {
+    padding: 0.75rem 0;
+  }
+
+  .legalPage table td {
+    border: none;
+    padding: 0.15rem 0;
+  }
+
+  .legalPage table td::before {
+    content: attr(data-label);
+    display: block;
+    /* Matches the th treatment in components/_table.scss. */
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    color: #ffd166;
+  }
+}
