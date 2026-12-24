@@ -189,6 +189,7 @@ const FramePurrfectPage = (props) => (
       </p>
 
       <p>
+        <Link to="/frame-purrfect/support">Support</Link> &middot;{' '}
         <Link to="/frame-purrfect/privacy">Privacy policy</Link> &mdash; what
         the game does with your information, which is nothing at all unless you
         choose to sign in.
